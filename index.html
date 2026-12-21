@@ -1,27 +1,400 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZVault Hidden Files</title>
-<meta name="description" content="Support and privacy for ZVault Hidden Files.">
-<style>
-  :root { color-scheme: light dark; }
-  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; color: #1b1f24; background: #fff; }
-  @media (prefers-color-scheme: dark) { body { color: #e8ecf1; background: #0b0e13; } a { color: #2dd4bf; } }
-  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
-  h2 { font-size: 20px; margin: 32px 0 6px; }
-  p, li { margin: 8px 0; }
-  a { color: #0f766e; }
-</style>
+<title>ZVault Hidden Files – a private, encrypted vault for your iPhone</title>
+<meta name="description" content="Photos, videos and files move into a vault that opens with a pattern you draw. AES-256 encrypted on your iPhone. No account, no server.">
+<meta name="theme-color" content="#07090d">
+<meta property="og:title" content="ZVault Hidden Files">
+<meta property="og:description" content="Your Hidden album isn't actually hidden. ZVault Hidden Files is. Encrypted on your iPhone, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+  // Set the theme before first paint so there is no flash.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('zvault-theme'); } catch (e) {}
+    var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>ZVault Hidden Files</h1>
-<p>A private vault for your photos, videos and files, encrypted on your iPhone. No account and no ZVault server.</p>
-<h2>Support</h2>
-<p>Questions, problems or feedback: <a href="mailto:rbiork@gmail.com">rbiork@gmail.com</a></p>
-<p>If you forget your pattern, use the 9-word recovery phrase shown when you created the vault. We cannot reset a pattern or recover a vault without it.</p>
-<h2>Privacy</h2>
-<p><a href="privacy.html">Read the privacy policy</a></p>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9af5e3"/><stop offset=".55" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3M14 8l2 2"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3c5 0 6 10 11 10h4M3 17h3c1.6 0 2.7-.7 3.6-1.8M14.4 8.8C15.3 7.7 16.4 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16"/><path d="M9 9.5v1.5M15 9.5v1.5M12 9.5v3.5h-1M9 16c1.7 1.3 4.3 1.3 6 0"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.3-2h5.4L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.2l2 2.2H18A2.5 2.5 0 0 1 20.5 9.7v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.2A9.6 9.6 0 0 1 12 5c5 0 8.5 4.2 9.5 7-.4 1.1-1.2 2.4-2.3 3.6M6.5 7C4.4 8.5 3.1 10.5 2.5 12c1 2.8 4.5 7 9.5 7 1.5 0 2.8-.4 4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-backup" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v4.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V13"/></symbol>
+    <symbol id="i-cloudoff" viewBox="0 0 24 24"><path d="M3 3l18 18M7 18h9.5a3.5 3.5 0 0 0 1.6-6.6M6.2 9.6A5 5 0 0 0 7 18M9 6.5A5 5 0 0 1 16.8 9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.7v5.6c0 4.4-3 7.8-7.5 9.7-4.5-1.9-7.5-5.3-7.5-9.7V5.7z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.7zM14.2 5.9c.6-.8 1.1-1.9.9-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="ZVault Hidden Files home">
+      <img src="icon.svg" alt="" width="30" height="30">
+      <span>ZVault <em>Hidden Files</em></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch to light mode" title="Toggle theme">
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+        <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-sm" href="#download" data-store-link>Get the app</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="pill reveal"><span class="dot"></span> AES-256 · No account · No server</p>
+      <h1 class="reveal">Your Hidden album isn't actually hidden.<br><span class="grad">ZVault Hidden Files&nbsp;is.</span></h1>
+      <p class="lead reveal">Photos, videos and files move into a vault that opens with a pattern you draw. Encrypted on your iPhone. No account, no sign-up, no email.</p>
+
+      <div class="cta-row reveal">
+        <a class="store-btn" href="#download" data-store-link>
+          <svg class="ic"><use href="#i-apple"/></svg>
+          <span><small data-store-small>Coming soon on the</small><strong>App Store</strong></span>
+        </a>
+        <div class="qr-card" id="qrCard">
+          <div class="qr" data-qr aria-hidden="false"></div>
+          <div class="qr-text">
+            <strong>ZVault is an iPhone app</strong>
+            <span>Point your iPhone camera at the code to install.</span>
+            <em class="soon" data-soon>Link goes live at launch</em>
+          </div>
+        </div>
+      </div>
+      <p class="fine reveal">Free to start · No account · Vault contents never leave your phone unencrypted</p>
+    </div>
+
+    <div class="hero-phone reveal" aria-label="Animated preview of ZVault: draw a pattern and the vault opens">
+      <div class="phone" id="heroPhone" data-phase="lock">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="scr scr-lock">
+            <div class="scr-time">9:41</div>
+            <img src="icon.svg" alt="" class="scr-logo" width="56" height="56">
+            <div class="scr-title">Draw your pattern</div>
+            <div class="pat" data-pattern="hero"></div>
+            <div class="scr-link">Use recovery phrase</div>
+          </div>
+          <div class="scr scr-unlock"><div class="spinner"></div><span>Unlocking…</span></div>
+          <div class="scr scr-vault">
+            <div class="vbar"><span class="vb"></span><b>Vault</b><span class="vb"><svg class="ic"><use href="#i-lock"/></svg></span></div>
+            <div class="vlabel">Today</div>
+            <div class="vgrid">
+              <i style="--h:172"></i><i style="--h:196"></i><i style="--h:158"></i>
+              <i style="--h:210"></i><i style="--h:184"></i><i style="--h:166"></i>
+              <i style="--h:150"></i><i style="--h:204"></i><i style="--h:190"></i>
+              <i style="--h:178"></i><i style="--h:160"></i><i style="--h:214"></i>
+              <i style="--h:168"></i><i style="--h:200"></i><i style="--h:154"></i>
+              <i style="--h:186"></i><i style="--h:164"></i><i style="--h:208"></i>
+            </div>
+            <div class="fab"><svg class="ic"><use href="#i-plus"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="strip">
+  <div class="wrap strip-in">
+    <div class="reveal"><svg class="ic"><use href="#i-shield"/></svg><span><b>AES-256-GCM</b> encryption</span></div>
+    <div class="reveal"><svg class="ic"><use href="#i-key"/></svg><span><b>No account</b>, no email</span></div>
+    <div class="reveal"><svg class="ic"><use href="#i-cloudoff"/></svg><span><b>No ZVault server</b></span></div>
+    <div class="reveal"><svg class="ic"><use href="#i-face"/></svg><span><b>Face ID</b> unlock</span></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">What's inside</p>
+      <h2>Privacy architecture,<br>not a data vacuum.</h2>
+      <p class="sub">Your files never leave your phone unencrypted. Here is everything ZVault Hidden Files does, nothing more.</p>
+    </header>
+
+    <div class="cards">
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span>
+        <h3>Pattern encryption</h3>
+        <p>Draw a shape on a 5×5 grid. Your pattern is stretched with PBKDF2-SHA256, together with a secret that never leaves your phone, into the key that unlocks your vault.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-key"/></svg></span>
+        <h3>9-word recovery phrase</h3>
+        <p>Every vault gets its own phrase. It's the only way back in if you forget your pattern, and it opens the same key through a separate wrap.</p>
+        <div class="words" aria-hidden="true"><i>orbit</i><i>lantern</i><i>meadow</i><i>quartz</i><i>harbor</i><i>velvet</i><i>copper</i><i>drift</i><i>ember</i></div>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-shuffle"/></svg></span>
+        <h3>No wrong pattern</h3>
+        <p>Any valid pattern opens a vault. One that matches yours opens it, any other opens a new empty one, so guessing shows nothing about which patterns exist.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico warn"><svg class="ic"><use href="#i-alert"/></svg></span>
+        <h3>Duress vault <b class="tag">Pro</b></h3>
+        <p>Choose a decoy vault. Drawing its pattern opens harmless files and permanently erases every other vault on the device. For when you're forced to unlock.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-face"/></svg></span>
+        <h3>Face ID</h3>
+        <p>Optional and per vault. iOS does the check, ZVault never sees your face data, and your pattern always still works.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-camera"/></svg></span>
+        <h3>Secure camera</h3>
+        <p>Shoot photos and video straight into the vault. Nothing lands in your camera roll, so there's no original to delete afterwards.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-folder"/></svg></span>
+        <h3>Photos, videos &amp; files</h3>
+        <p>Import anything, organise it in folders and open it with built-in viewers for images, video, audio and documents. Keep originals or let large photos be optimised.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-eyeoff"/></svg></span>
+        <h3>Locks when you look away</h3>
+        <p>ZVault locks the moment you leave the app, hides its preview in the app switcher and blocks screenshots. Decrypted temporary files are deleted.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-backup"/></svg></span>
+        <h3>Encrypted backups</h3>
+        <p>Export an encrypted backup to Files or iCloud Drive and restore it any time. Only the vault's recovery phrase opens it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section alt" id="how">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps. About a minute.</h2>
+    </header>
+    <ol class="steps">
+      <li class="step reveal">
+        <div class="step-vis"><div class="pat" data-pattern="step"></div></div>
+        <span class="num">01</span>
+        <h3>Define your pattern</h3>
+        <p>Connect at least 6 neighbouring dots on the 5×5 grid, with at least one change of direction. Then write down your 9-word recovery phrase.</p>
+      </li>
+      <li class="step reveal">
+        <div class="step-vis load" aria-hidden="true">
+          <div class="vault-box"><svg class="ic"><use href="#i-lock"/></svg></div>
+          <i class="fly f1"></i><i class="fly f2"></i><i class="fly f3"></i>
+        </div>
+        <span class="num">02</span>
+        <h3>Load the vault</h3>
+        <p>Import photos, videos and documents, or shoot with the secure camera. Each file is encrypted with AES-256-GCM before it's stored.</p>
+      </li>
+      <li class="step reveal">
+        <div class="step-vis vanish" aria-hidden="true">
+          <div class="vtiles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cipher" data-cipher>9f3a·c41b·77e0·d2a9</div>
+        </div>
+        <span class="num">03</span>
+        <h3>Lock &amp; vanish</h3>
+        <p>Lock with a tap, or just leave the app. The key is erased from memory and what's left on disk is encrypted data that needs your pattern or phrase.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="section" id="security">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Security model</p>
+      <h2>We don't trust servers.<br>We trust math.</h2>
+    </header>
+
+    <div class="sec-grid">
+      <div class="reveal">
+        <ul class="checks">
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>AES-256-GCM</b> encrypts every file and its metadata before it's stored.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>PBKDF2-SHA256</b> with 1,500,000 iterations stretches your pattern and your phrase.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>A device-only secret</b> is mixed into your pattern and never leaves the phone.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>Zero network use</b> of its own, apart from purchases processed through RevenueCat.</span></li>
+        </ul>
+        <div class="flow" aria-label="Key flow">
+          <div class="node">Pattern</div><span class="wire"></span>
+          <div class="node">PBKDF2</div><span class="wire"></span>
+          <div class="node">Master key</div><span class="wire"></span>
+          <div class="node hot">Your files</div>
+        </div>
+      </div>
+      <div class="code reveal" id="code" aria-label="Vault configuration">
+        <div class="code-bar"><i></i><i></i><i></i><span>vault.config</span></div>
+<pre><code><span class="k">const</span> vault = {
+  cipher:    <span class="s">"AES-256-GCM"</span>,
+  kdf:       <span class="s">"PBKDF2-SHA256"</span>,
+  iterations: <span class="n">1_500_000</span>,
+  deviceSecret: <span class="s">"stays on this phone"</span>,
+  masterKey: <span class="s">"random, wrapped twice"</span>,
+  account:   <span class="n">null</span>,
+  server:    <span class="n">null</span>,
+};
+
+<span class="c">// Your files are never uploaded.</span>
+<span class="c">// Only your pattern, or your 9-word phrase,</span>
+<span class="c">// can open them.</span></code></pre>
+      </div>
+    </div>
+
+    <div class="story reveal">
+      <div>
+        <p class="eyebrow">Worst case</p>
+        <h3>Someone takes your phone. Now what?</h3>
+        <p>A locked folder is an invitation to keep looking. ZVault doesn't open to a list of vaults and never says a pattern is wrong. An unknown pattern just opens an empty vault, repeated misses are slowed down, and with Pro a duress pattern opens a decoy while quietly erasing the rest.</p>
+      </div>
+      <div class="honest">
+        <h4>Honest limits</h4>
+        <p>Someone examining your phone's storage, or its backups, can see how many vaults exist and roughly how much each holds. And if you forget your pattern and lose your recovery phrase, nobody, including us, can get your files back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section alt" id="pricing">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2>Free to start. Pro when you outgrow it.</h2>
+      <p class="sub">No ads, no tracking, no account on either plan.</p>
+    </header>
+
+    <div class="plans">
+      <article class="plan reveal">
+        <h3>Free</h3>
+        <p class="price"><strong>$0</strong></p>
+        <p class="plan-sub">1 vault, up to 10 files</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>Pattern lock &amp; recovery phrase</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>AES-256-GCM encryption</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Face ID unlock</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Secure camera</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Encrypted backup &amp; restore</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Screenshot &amp; app-switcher protection</li>
+        </ul>
+        <a class="btn btn-ghost" href="#download" data-store-link>Download free</a>
+      </article>
+
+      <article class="plan pro reveal">
+        <span class="badge">Most popular</span>
+        <h3>Pro</h3>
+        <div class="seg" role="tablist" aria-label="Billing period">
+          <button type="button" role="tab" aria-selected="false" data-plan="monthly">Monthly</button>
+          <button type="button" role="tab" aria-selected="true" data-plan="yearly">Yearly</button>
+          <button type="button" role="tab" aria-selected="false" data-plan="lifetime">Lifetime</button>
+          <span class="seg-thumb"></span>
+        </div>
+        <!-- Placeholder prices. Replace with the real RevenueCat/App Store prices before launch. -->
+        <p class="price"><strong data-price>$19.99</strong><span data-per>/ year</span></p>
+        <p class="plan-sub" data-note>Renews every year</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>Everything in Free</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Unlimited vaults</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Unlimited files</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Duress vault</li>
+        </ul>
+        <a class="btn" href="#download" data-store-link>Get ZVault Pro</a>
+      </article>
+    </div>
+    <p class="fine center">Subscriptions renew automatically through your Apple ID until cancelled. Lifetime is a one-time purchase. Prices shown are placeholders until launch.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <header class="sec-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered.</h2>
+    </header>
+    <div class="faq reveal">
+      <details open><summary>What is ZVault Hidden Files?</summary><div><p>A local-first encrypted vault for your iPhone. Photos, videos and files are encrypted with AES-256-GCM on your device and open with a pattern you draw. There is no account and no ZVault server.</p></div></details>
+      <details><summary>What happens if I forget my pattern?</summary><div><p>Use the 9-word recovery phrase you were shown when you created the vault (Settings → Recovery phrase). It's the only way back in. We can't reset a pattern or recover a vault without it.</p></div></details>
+      <details><summary>Why does a wrong pattern open an empty vault?</summary><div><p>On purpose. Every valid pattern opens a vault, so trying patterns never reveals which ones are in use. An empty vault is discarded when you lock, and repeated unmatched patterns are slowed down with a waiting period.</p></div></details>
+      <details><summary>Do I need an account?</summary><div><p>No account, no email, no sign-up. ZVault's only network use is checking and making Pro purchases through RevenueCat, which never sees your files, pattern or phrase.</p></div></details>
+      <details><summary>Can Apple or you see my files?</summary><div><p>No. Files are encrypted before they're stored and we never receive them. Your iPhone's own backups, such as iCloud Backup, may include ZVault's files, but only in encrypted form.</p></div></details>
+      <details><summary>What is the duress vault?</summary><div><p>A Pro feature. You mark one vault as the duress vault. Drawing its pattern opens it and permanently erases every other vault on the device, so you can show a harmless vault if forced to unlock. Backups made earlier may still hold your other vaults.</p></div></details>
+      <details><summary>What can I store, and how much?</summary><div><p>Photos, videos and any other files, in folders. Free includes 1 vault with 10 files. Pro removes both limits.</p></div></details>
+      <details><summary>How do backups work?</summary><div><p>Export an encrypted backup from Settings and save it to Files or iCloud Drive. It opens only with that vault's recovery phrase, not your pattern.</p></div></details>
+      <details><summary>Do you collect analytics?</summary><div><p>No analytics, no advertising and no tracking. Read the <a href="privacy.html">privacy policy</a>.</p></div></details>
+      <details><summary>Is there an Android version?</summary><div><p>ZVault Hidden Files is built for iPhone first.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="download">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="wrap final-in reveal">
+    <div class="pat pat-lg" data-pattern="final" aria-hidden="true"></div>
+    <h2>Draw it once.<br><span class="grad">Hide it for good.</span></h2>
+    <p class="lead">Scan the code with your iPhone camera, or tap the button on your phone.</p>
+    <div class="cta-row center">
+      <a class="store-btn" href="#download" data-store-link>
+        <svg class="ic"><use href="#i-apple"/></svg>
+        <span><small data-store-small>Coming soon on the</small><strong>App Store</strong></span>
+      </a>
+      <div class="qr-card">
+        <div class="qr" data-qr></div>
+        <div class="qr-text"><strong>Scan to install</strong><span>iPhone camera, no account.</span><em class="soon" data-soon>Link goes live at launch</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="brand"><img src="icon.svg" alt="" width="26" height="26"><span>ZVault <em>Hidden Files</em></span></div>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
+      <a href="mailto:rbiork@gmail.com">Support</a>
+    </nav>
+    <p>© 2026 ZVault Hidden Files. Apple and the App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="qr.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
