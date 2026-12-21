@@ -141,9 +141,9 @@
   });
 
   /* ---------- Pricing toggle ---------- */
-  // Placeholder prices until launch.
+  // Launch prices (USD). Keep in sync with App Store Connect.
   var PLANS = {
-    monthly: { price: '$2.99', per: '/ month', note: 'Renews every month' },
+    monthly: { price: '$8.99', per: '/ month', note: 'Renews every month' },
     yearly: { price: '$19.99', per: '/ year', note: 'Renews every year' },
     lifetime: { price: '$39.99', per: 'one time', note: 'Pay once, keep forever' }
   };
