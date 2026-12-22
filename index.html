@@ -43,6 +43,13 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18.5 8.5V19A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M10.5 18h3"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M14.5 16.5l2 2 3.5-4"/></symbol>
+    <symbol id="i-appicon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M9 12h6M12 9v6"/></symbol>
     <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.7zM14.2 5.9c.6-.8 1.1-1.9.9-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></symbol>
   </defs>
 </svg>
@@ -57,6 +64,7 @@
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#security">Security</a>
+      <a href="#compare">Compare</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -142,16 +150,22 @@
 <section class="section" id="features">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow">What's inside</p>
-      <h2>Privacy architecture,<br>not a data vacuum.</h2>
-      <p class="sub">Your files never leave your phone unencrypted. Here is everything ZVault Hidden Files does, nothing more.</p>
+      <p class="eyebrow">Features</p>
+      <h2>Everything inside,<br>nothing hidden from you.</h2>
+      <p class="sub">Your files never leave your phone unencrypted. Here is the complete list of what ZVault Hidden Files does, grouped by what it's for.</p>
     </header>
 
+    <h3 class="group reveal"><span>01</span> Lock &amp; recovery</h3>
     <div class="cards">
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span>
         <h3>Pattern encryption</h3>
-        <p>Draw a shape on a 5×5 grid. Your pattern is stretched with PBKDF2-SHA256, together with a secret that never leaves your phone, into the key that unlocks your vault.</p>
+        <p>Draw a shape on a 5×5 grid, at least 6 dots with a change of direction. It's stretched with PBKDF2-SHA256 (1.5 million rounds) into the key that unlocks your vault.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-phone"/></svg></span>
+        <h3>Tied to this phone</h3>
+        <p>A secret that never leaves your iPhone is mixed into the key. A copy of your vault files is useless on any other device, even with the right pattern.</p>
       </article>
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-key"/></svg></span>
@@ -160,9 +174,23 @@
         <div class="words" aria-hidden="true"><i>orbit</i><i>lantern</i><i>meadow</i><i>quartz</i><i>harbor</i><i>velvet</i><i>copper</i><i>drift</i><i>ember</i></div>
       </article>
       <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span>
+        <h3>Multiple vaults <b class="tag">Pro</b></h3>
+        <p>Each vault has its own pattern, its own key and its own recovery phrase. Free includes one vault, Pro removes the limit.</p>
+      </article>
+    </div>
+
+    <h3 class="group reveal"><span>02</span> Under pressure</h3>
+    <div class="cards">
+      <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-shuffle"/></svg></span>
         <h3>No wrong pattern</h3>
         <p>Any valid pattern opens a vault. One that matches yours opens it, any other opens a new empty one, so guessing shows nothing about which patterns exist.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-clock"/></svg></span>
+        <h3>Guessing gets slower</h3>
+        <p>After a handful of misses, each further miss starts a wait: 30 seconds, doubling up to an hour. Closing the app or changing the phone's clock doesn't shorten it.</p>
       </article>
       <article class="card reveal">
         <span class="ico warn"><svg class="ic"><use href="#i-alert"/></svg></span>
@@ -170,9 +198,46 @@
         <p>Choose a decoy vault. Drawing its pattern opens harmless files and permanently erases every other vault on the device. For when you're forced to unlock.</p>
       </article>
       <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span>
-        <h3>Your photos, your size</h3>
-        <p>Keep originals stored exactly as they are, or let large photos be optimised to save space. It's one switch in Settings.</p>
+        <span class="ico"><svg class="ic"><use href="#i-lock"/></svg></span>
+        <h3>Locks when you look away</h3>
+        <p>ZVault locks the moment you leave the app. The key is erased from memory and decrypted temporary files are deleted.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-eyeoff"/></svg></span>
+        <h3>Screenshots blocked</h3>
+        <p>Screen capture is blocked and the app switcher shows a blank cover instead of a preview of your vault.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-cloudoff"/></svg></span>
+        <h3>No account, no server</h3>
+        <p>No sign-up, no email, no analytics and no ZVault server. The only network use is checking and making Pro purchases through RevenueCat.</p>
+      </article>
+      <article class="card card-wide reveal" id="app-icons">
+        <div class="wide-copy">
+          <span class="ico"><svg class="ic"><use href="#i-appicon"/></svg></span>
+          <h3>Change the app icon <b class="tag">Pro</b></h3>
+          <p>Make ZVault look like a utility app on your Home Screen. Pick Calculator, Printer, Units, Device Info, Level, Sound Meter or Network. Only the picture changes: the name stays ZVault, and the app still opens to your pattern.</p>
+          <p>Want your own name too? A built-in guide walks you through a Home Screen shortcut you can name anything. Switching back to the ZVault icon is always free.</p>
+        </div>
+        <ul class="icon-row" aria-label="App icons you can choose">
+          <li class="on"><img src="icon.svg" alt="" width="72" height="72"><span>ZVault</span></li>
+          <li><img src="app-icons/calculator.png" alt="" width="72" height="72" loading="lazy"><span>Calculator</span></li>
+          <li><img src="app-icons/printer.png" alt="" width="72" height="72" loading="lazy"><span>Printer</span></li>
+          <li><img src="app-icons/units.png" alt="" width="72" height="72" loading="lazy"><span>Units</span></li>
+          <li><img src="app-icons/device-info.png" alt="" width="72" height="72" loading="lazy"><span>Device Info</span></li>
+          <li><img src="app-icons/level.png" alt="" width="72" height="72" loading="lazy"><span>Level</span></li>
+          <li><img src="app-icons/sound-meter.png" alt="" width="72" height="72" loading="lazy"><span>Sound Meter</span></li>
+          <li><img src="app-icons/network.png" alt="" width="72" height="72" loading="lazy"><span>Network</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="group reveal"><span>03</span> Your files</h3>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-folder"/></svg></span>
+        <h3>Photos, videos &amp; any file</h3>
+        <p>Import from Photos or Files, or bring in a whole folder at once. Anything you can store on an iPhone can go in.</p>
       </article>
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-camera"/></svg></span>
@@ -180,19 +245,43 @@
         <p>Shoot photos and video straight into the vault. Nothing lands in your camera roll, so there's no original to delete afterwards.</p>
       </article>
       <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-folder"/></svg></span>
-        <h3>Photos, videos &amp; files</h3>
-        <p>Import anything, organise it in folders and open it with built-in viewers for images, video, audio and documents. Keep originals or let large photos be optimised.</p>
+        <span class="ico"><svg class="ic"><use href="#i-doc"/></svg></span>
+        <h3>Built-in viewers</h3>
+        <p>Pinch-to-zoom photos, video and audio players, PDFs and text files open inside the vault. Nothing is handed to another app, and a single file can be exported when you choose.</p>
       </article>
       <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-eyeoff"/></svg></span>
-        <h3>Locks when you look away</h3>
-        <p>ZVault locks the moment you leave the app, hides its preview in the app switcher and blocks screenshots. Decrypted temporary files are deleted.</p>
+        <span class="ico"><svg class="ic"><use href="#i-folder"/></svg></span>
+        <h3>Folders &amp; order</h3>
+        <p>Nested folders, rename, move, and your own manual order. Or sort by name, kind, date added, created, modified or size.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-search"/></svg></span>
+        <h3>Search inside the vault</h3>
+        <p>Find a file by name across every folder. Search runs on the unlocked vault, on your device.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-select"/></svg></span>
+        <h3>Select, move, delete</h3>
+        <p>Swipe across the grid to select a run of items like in Photos, then move or delete them together.</p>
+      </article>
+    </div>
+
+    <h3 class="group reveal"><span>04</span> Your choice</h3>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span>
+        <h3>Your photos, your size</h3>
+        <p>Keep originals stored exactly as they are, or let large photos be optimised to save space. It's one switch in Settings.</p>
       </article>
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-backup"/></svg></span>
         <h3>Encrypted backups</h3>
         <p>Export an encrypted backup to Files or iCloud Drive and restore it any time. Only the vault's recovery phrase opens it.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-shield"/></svg></span>
+        <h3>AES-256-GCM, end to end</h3>
+        <p>Files and their metadata are encrypted with AES-256-GCM before they're stored. A random master key is wrapped twice, once by your pattern and once by your phrase.</p>
       </article>
     </div>
   </div>
@@ -281,11 +370,170 @@
         <h3>Someone takes your phone. Now what?</h3>
         <p>A locked folder is an invitation to keep looking. ZVault doesn't open to a list of vaults and never says a pattern is wrong. An unknown pattern just opens an empty vault, repeated misses are slowed down, and with Pro a duress pattern opens a decoy while quietly erasing the rest.</p>
       </div>
-      <div class="honest">
-        <h4>Honest limits</h4>
-        <p>Someone examining your phone's storage, or its backups, can see how many vaults exist and roughly how much each holds. And if you forget your pattern and lose your recovery phrase, nobody, including us, can get your files back.</p>
-      </div>
     </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="section alt" id="compare">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Compare</p>
+      <h2>ZVault vs. the apps<br>you'd use instead.</h2>
+      <p class="sub">Most hiding apps are a PIN screen in front of your files. Here's how ZVault Hidden Files lines up against five popular choices, using what each one says publicly.</p>
+    </header>
+
+    <div class="cmp-wrap reveal" role="region" aria-label="Feature comparison table" tabindex="0">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr">Feature</span></th>
+            <th scope="col" class="us"><span class="cmp-name">ZVault<br>Hidden Files</span></th>
+            <th scope="col"><span class="cmp-name">Apple Photos<br>Hidden</span></th>
+            <th scope="col"><span class="cmp-name">Keepsafe</span></th>
+            <th scope="col"><span class="cmp-name">Private Photo<br>Vault</span></th>
+            <th scope="col"><span class="cmp-name">Calculator#</span></th>
+            <th scope="col"><span class="cmp-name">Vaultaire</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">No account needed</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>No account, no email</small></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Built into iOS</small></td>
+            <td><span class="p">~</span><small>Some features need an account</small></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Only the paid Cloud Vault does</small></td>
+            <td><span class="p">~</span><small>Registered email used for recovery</small></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Encryption named</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>AES-256-GCM</small></td>
+            <td><span class="n">—</span><small>Not stated on its hiding page</small></td>
+            <td><span class="p">~</span><small>AES-256, mode not stated</small></td>
+            <td><span class="p">~</span><small>“AES”, no key size or mode</small></td>
+            <td><span class="n">—</span><small>No cipher named</small></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>AES-256-GCM</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Unlock with</th>
+            <td class="us"><small class="t">Drawn pattern</small></td>
+            <td><small class="t">Face ID or passcode</small></td>
+            <td><small class="t">PIN, Face ID</small></td>
+            <td><small class="t">PIN, password or pattern</small></td>
+            <td><small class="t">Calculator, PIN, pattern, password</small></td>
+            <td><small class="t">Drawn pattern</small></td>
+          </tr>
+          <tr>
+            <th scope="row">A wrong pattern reveals nothing</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Every pattern opens a vault</small></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Guessing gets slower</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Waits grow from 30 s to 1 hour</small></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="p">~</span><small>Logs failed attempts</small></td>
+            <td><span class="n">—</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Duress vault</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Pro: erases all other vaults</small></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="p">~</span><small>Decoy password</small></td>
+            <td><span class="p">~</span><small>Fake crash screen</small></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Pro</small></td>
+          </tr>
+          <tr>
+            <th scope="row">9-word recovery phrase</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>One per vault</small></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="p">~</span><small>Email reset instead</small></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Disguise the app icon</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Pro: 7 utility icons</small></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span><small>Decoy icon is Android-only</small></td>
+            <td><span class="n">—</span></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Looks like a calculator</small></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Pro</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Screenshots &amp; app-switcher blocked</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span></td>
+          </tr>
+          <tr>
+            <th scope="row">No built-in cloud upload</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Files stay on the phone</small></td>
+            <td><span class="n">—</span><small>Syncs with iCloud Photos</small></td>
+            <td><span class="n">—</span><small>Cloud backup</small></td>
+            <td><span class="p">~</span><small>Optional Cloud Vault</small></td>
+            <td><span class="n">—</span><small>Cloud backup &amp; sync</small></td>
+            <td><span class="n">—</span><small>iCloud backup on by default</small></td>
+          </tr>
+          <tr>
+            <th scope="row">No ads</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
+            <td><span class="p">~</span><small>Terms allow third-party ads</small></td>
+            <td><span class="p">~</span><small>Listing declares advertising</small></td>
+            <td><span class="n">—</span><small>Free version has ads</small></td>
+            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
+          </tr>
+          <tr>
+            <th scope="row">No analytics or tracking</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>None collected</small></td>
+            <td><span class="n">—</span></td>
+            <td><span class="n">—</span><small>Interest-based advertising</small></td>
+            <td><span class="n">—</span><small>Privacy label lists tracking</small></td>
+            <td><span class="n">—</span><small>Privacy label lists tracking</small></td>
+            <td><span class="p">~</span><small>Analytics on by default</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-key"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span> Yes <span class="p">~</span> Partly <span class="n">—</span> No, or not described by the developer</p>
+
+    <div class="vs-cards">
+      <article class="card vs reveal">
+        <h3>ZVault vs. Apple Photos Hidden</h3>
+        <p>Apple locks the Hidden collection with Face ID or your passcode, and with iCloud Photos on, hidden items are hidden on all your devices. ZVault is a separate encrypted vault with its own pattern, and it never syncs.</p>
+      </article>
+      <article class="card vs reveal">
+        <h3>ZVault vs. Keepsafe</h3>
+        <p>Keepsafe is a PIN app with cloud backup, an account for some features, and ad language in its terms. ZVault needs no account, has no cloud, and shows no ads.</p>
+      </article>
+      <article class="card vs reveal">
+        <h3>ZVault vs. Private Photo Vault</h3>
+        <p>A long-running vault with PIN or pattern locks, but a free version that declares advertising and tracking data on its privacy label. ZVault collects no analytics at all.</p>
+      </article>
+      <article class="card vs reveal">
+        <h3>ZVault vs. Calculator#</h3>
+        <p>Calculator# disguises itself as a calculator but names no cipher, and its free version has ads. ZVault states AES-256-GCM and gives you a recovery phrase only you hold.</p>
+      </article>
+      <article class="card vs reveal">
+        <h3>ZVault vs. Vaultaire</h3>
+        <p>The closest match: pattern, 9-word phrase, duress vault, AES-256-GCM. ZVault adds escalating guess waits and screenshot blocking, and keeps everything on the device with no analytics.</p>
+      </article>
+    </div>
+
+    <p class="fine center">Based on each app's public App Store listing, website and Apple's support pages, checked December 2026. Apps change, so tell us if something is out of date. All names are trademarks of their owners; ZVault is not affiliated with any of them.</p>
   </div>
 </section>
 
@@ -331,6 +579,7 @@
           <li><svg class="ic"><use href="#i-check"/></svg>Unlimited vaults</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Unlimited files</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Duress vault</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Alternate app icons</li>
         </ul>
         <a class="btn" href="#download" data-store-link>Get ZVault Pro</a>
       </article>
@@ -353,6 +602,7 @@
       <details><summary>Do I need an account?</summary><div><p>No account, no email, no sign-up. ZVault's only network use is checking and making Pro purchases through RevenueCat, which never sees your files, pattern or phrase.</p></div></details>
       <details><summary>Can Apple or you see my files?</summary><div><p>No. Files are encrypted before they're stored and we never receive them. Your iPhone's own backups, such as iCloud Backup, may include ZVault's files, but only in encrypted form.</p></div></details>
       <details><summary>What is the duress vault?</summary><div><p>A Pro feature. You mark one vault as the duress vault. Drawing its pattern opens it and permanently erases every other vault on the device, so you can show a harmless vault if forced to unlock. Backups made earlier may still hold your other vaults.</p></div></details>
+      <details><summary>Can I change the app icon?</summary><div><p>Yes, with Pro. Settings → App icon offers seven utility-style icons: Calculator, Printer, Units, Device Info, Level, Sound Meter and Network. Only the picture changes. The name stays ZVault, the app still shows up in Search and Settings, and it still opens to your pattern. Going back to the ZVault icon is free, and iOS shows a confirmation each time the icon changes. For a different name, the app includes a step-by-step guide to a Home Screen shortcut with your own name.</p></div></details>
       <details><summary>What can I store, and how much?</summary><div><p>Photos, videos and any other files, in folders. Free includes 1 vault with 10 files. Pro removes both limits.</p></div></details>
       <details><summary>How do backups work?</summary><div><p>Export an encrypted backup from Settings and save it to Files or iCloud Drive. It opens only with that vault's recovery phrase, not your pattern.</p></div></details>
       <details><summary>Do you collect analytics?</summary><div><p>No analytics, no advertising and no tracking. Read the <a href="privacy.html">privacy policy</a>.</p></div></details>
