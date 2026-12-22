@@ -172,6 +172,7 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(360px circle at var(--mx) var(--my), var(--glow), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); transform: translateY(-3px); }
 .card:hover::before { opacity: 1; }
+.cards.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .card h3 { font-size: 21px; margin: 18px 0 10px; display: flex; align-items: center; gap: 10px; }
 .card p { color: var(--dim); font-size: 16px; }
 .ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
@@ -356,7 +357,7 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .section { padding: 76px 0; }
-  .cards, .steps, .plans, .vs-cards { grid-template-columns: 1fr; }
+  .cards, .cards.cols-2, .steps, .plans, .vs-cards { grid-template-columns: 1fr; }
   .qr-card { display: none; }
   .final .qr-card { display: none; }
   .hero { padding-top: 40px; }
