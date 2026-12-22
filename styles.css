@@ -178,8 +178,10 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 .ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
 .ico.warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
-.words { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.words { display: flex; flex-wrap: nowrap; gap: 4px; margin-top: 16px; container-type: inline-size; }
 .words i { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; font-style: normal; padding: 4px 9px; border-radius: 8px; background: var(--raised); color: var(--dim); border: 1px solid var(--border); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
+/* One line: the chips scale with the card so all nine words always fit. */
+.words i { font-size: clamp(7px, calc((100cqw - 52px) / 41.5), 12px); padding: .3em .55em; border-radius: .6em; white-space: nowrap; }
 .card.in .words i { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 90ms + .3s); }
 
 
@@ -334,6 +336,8 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 
 /* Responsive */
 @media (max-width: 1120px) {
+  .words { flex-wrap: wrap; gap: 6px; }
+  .words i { font-size: 11px; padding: 4px 8px; border-radius: 8px; }
   .links { gap: 22px; }
   .links a { font-size: 16px; }
   .brand em { display: none; }
