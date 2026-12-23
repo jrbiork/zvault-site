@@ -231,6 +231,18 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 .icon-row li.on img { outline: 2px solid var(--accent); outline-offset: 3px; }
 .icon-row li.on span { color: var(--accent); font-weight: 600; }
 
+/* Vaultaire head-to-head */
+.h2h { margin-top: 48px; border: 1px solid var(--border); border-radius: 22px; background: var(--bg); padding: 28px 28px 10px; }
+.h2h h3 { font-size: 22px; margin: 0 0 6px; }
+.h2h-sub { color: var(--dim); margin: 0 0 18px; }
+.h2h-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.h2h-table th, .h2h-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--border); }
+.h2h-table thead th { border-top: 0; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.h2h-table thead th.us { color: var(--accent); }
+.h2h-table tbody th { width: 190px; font-weight: 600; }
+.h2h-table td { color: var(--dim); width: 36%; }
+.h2h-table td.us { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
 /* Steps */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .step { padding: 26px; border: 1px solid var(--border); border-radius: 24px; background: var(--bg); }
@@ -370,6 +382,15 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
   .flow { flex-wrap: wrap; gap: 8px; }
   .wire { display: none; }
   .story { padding: 24px; }
+  .h2h { padding: 22px 18px 8px; }
+  .h2h-table thead { display: none; }
+  .h2h-table, .h2h-table tbody, .h2h-table tr, .h2h-table th, .h2h-table td { display: block; width: 100%; }
+  .h2h-table tr { padding: 12px 0; border-top: 1px solid var(--border); }
+  .h2h-table th, .h2h-table td { border: 0; padding: 4px 0; }
+  .h2h-table tbody th { width: 100%; }
+  .h2h-table td { width: 100%; }
+  .h2h-table td.us { padding: 6px 10px; border-radius: 10px; margin-top: 4px; }
+  .h2h-table td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--text); }
   .icon-row { grid-template-columns: repeat(4, 1fr); }
   .cmp { min-width: 860px; font-size: 14px; }
   .cmp tbody th { width: 118px; min-width: 118px; font-size: 13.5px; padding-inline: 10px; }

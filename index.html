@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZVault Hidden Files – a private, encrypted vault for your iPhone</title>
-<meta name="description" content="Photos, videos and files move into a vault that opens with a pattern you draw. AES-256 encrypted on your iPhone. No account, no server.">
+<meta name="description" content="Photos, videos and files move into a vault that opens with a pattern you draw. AES-256 encrypted on your iPhone. Your files never leave your phone: no account, no cloud, no sync.">
 <meta name="theme-color" content="#07090d">
 <meta property="og:title" content="ZVault Hidden Files">
-<meta property="og:description" content="Your Hidden album isn't actually hidden. ZVault Hidden Files is. Encrypted on your iPhone, no account.">
+<meta property="og:description" content="Your Hidden album isn't actually hidden. ZVault Hidden Files is. Encrypted on your iPhone. Your files never leave your phone: no account, no cloud.">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>
@@ -19,7 +19,7 @@
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261222e">
+<link rel="stylesheet" href="styles.css?v=20261222g">
 </head>
 <body>
 
@@ -102,7 +102,7 @@
           </div>
         </div>
       </div>
-      <p class="fine reveal">Free to start · No account · Vault contents never leave your phone unencrypted</p>
+      <p class="fine reveal">Free to start · No account · Your files never leave your phone</p>
     </div>
 
     <div class="hero-phone reveal" aria-label="Animated preview of ZVault: draw a pattern and the vault opens">
@@ -141,8 +141,37 @@
   <div class="wrap strip-in">
     <div class="reveal"><svg class="ic"><use href="#i-shield"/></svg><span><b>AES-256-GCM</b> encryption</span></div>
     <div class="reveal"><svg class="ic"><use href="#i-key"/></svg><span><b>No account</b>, no email</span></div>
-    <div class="reveal"><svg class="ic"><use href="#i-cloudoff"/></svg><span><b>No ZVault server</b></span></div>
+    <div class="reveal"><svg class="ic"><use href="#i-cloudoff"/></svg><span><b>No cloud</b>, no sync</span></div>
     <div class="reveal"><svg class="ic"><use href="#i-eyeoff"/></svg><span><b>Screenshots</b> blocked</span></div>
+  </div>
+</section>
+
+<!-- DEVICE ONLY -->
+<section class="section" id="device-only">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Device only</p>
+      <h2>Your files never<br>leave your phone.</h2>
+      <p class="sub">ZVault has no cloud, no sync and no account. Photos, videos and files are encrypted and stored on this iPhone, and nowhere else.</p>
+    </header>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-cloudoff"/></svg></span>
+        <h3>Nothing is uploaded</h3>
+        <p>There is no ZVault server to upload to. Your files, your pattern and your recovery phrase are never sent anywhere.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-phone"/></svg></span>
+        <h3>Nothing is synced</h3>
+        <p>No iCloud sync, no device-to-device sync and no cloud backup. A vault exists only on the phone where you made it.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-eyeoff"/></svg></span>
+        <h3>Nothing is shared</h3>
+        <p>No sharing links and no shared vaults. With no copy on a server, there is no copy to leak.</p>
+      </article>
+    </div>
+    <p class="fine reveal">The only copy is on your phone, so keep your recovery phrase safe. You can export an encrypted backup to Files or iCloud Drive yourself whenever you choose. Your iPhone's own device backups, if you use them, may include ZVault's files in encrypted form.</p>
   </div>
 </section>
 
@@ -209,8 +238,8 @@
       </article>
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-cloudoff"/></svg></span>
-        <h3>No account, no server</h3>
-        <p>No sign-up, no email, no analytics and no ZVault server. The only network use is checking and making Pro purchases through RevenueCat.</p>
+        <h3>No cloud, no account</h3>
+        <p>No sign-up, no email, no analytics, no cloud sync and no ZVault server. Your files stay on this iPhone. The only network use is checking and making Pro purchases through RevenueCat.</p>
       </article>
       <article class="card card-wide reveal" id="app-icons">
         <div class="wide-copy">
@@ -337,7 +366,7 @@
           <li><svg class="ic"><use href="#i-check"/></svg><span><b>AES-256-GCM</b> encrypts every file and its metadata before it's stored.</span></li>
           <li><svg class="ic"><use href="#i-check"/></svg><span><b>PBKDF2-SHA256</b> with 1,500,000 iterations stretches your pattern and your phrase.</span></li>
           <li><svg class="ic"><use href="#i-check"/></svg><span><b>A device-only secret</b> is mixed into your pattern and never leaves the phone.</span></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><span><b>Zero network use</b> of its own, apart from purchases processed through RevenueCat.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>No cloud, no sync.</b> Files are never uploaded. The only network use is purchases processed through RevenueCat.</span></li>
         </ul>
         <div class="flow" aria-label="Key flow">
           <div class="node">Pattern</div><span class="wire"></span>
@@ -479,13 +508,22 @@
             <td><span class="n">—</span></td>
           </tr>
           <tr>
-            <th scope="row">No built-in cloud upload</th>
-            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Files stay on the phone</small></td>
+            <th scope="row">Files never leave your device</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>No upload, ever</small></td>
             <td><span class="n">—</span><small>Syncs with iCloud Photos</small></td>
             <td><span class="n">—</span><small>Cloud backup</small></td>
             <td><span class="p">~</span><small>Optional Cloud Vault</small></td>
             <td><span class="n">—</span><small>Cloud backup &amp; sync</small></td>
             <td><span class="n">—</span><small>iCloud backup on by default</small></td>
+          </tr>
+          <tr>
+            <th scope="row">No cloud sync between devices</th>
+            <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>One phone, by design</small></td>
+            <td><span class="n">—</span><small>Syncs with iCloud Photos</small></td>
+            <td><span class="p">~</span><small>Cloud backup, sync not stated</small></td>
+            <td><span class="p">~</span><small>Cloud Vault is optional</small></td>
+            <td><span class="n">—</span><small>Syncs via iCloud, Drive, OneDrive</small></td>
+            <td><span class="n">—</span><small>Pro: iCloud device sync</small></td>
           </tr>
           <tr>
             <th scope="row">No ads</th>
@@ -510,6 +548,21 @@
     </div>
     <p class="cmp-key"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span> Yes <span class="p">~</span> Partly <span class="n">—</span> No, or not described by the developer</p>
 
+    <div class="h2h reveal">
+      <h3>ZVault vs. Vaultaire: where your files go</h3>
+      <p class="h2h-sub">Vaultaire encrypts its copies too. The difference is that with ZVault there is no copy to begin with.</p>
+      <table class="h2h-table">
+        <thead><tr><th scope="col"><span class="sr">Topic</span></th><th scope="col">Vaultaire</th><th scope="col" class="us">ZVault</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cloud backup</th><td data-label="Vaultaire">Encrypted iCloud backup, on by default (can be turned off)</td><td class="us" data-label="ZVault">None. The only backups are ones you export yourself</td></tr>
+          <tr><th scope="row">Device sync</th><td data-label="Vaultaire">Pro: vaults sync across your Apple devices through iCloud</td><td class="us" data-label="ZVault">None. One phone, one vault</td></tr>
+          <tr><th scope="row">Sharing</th><td data-label="Vaultaire">Pro: share a vault by link</td><td class="us" data-label="ZVault">None. Nothing is ever shared</td></tr>
+          <tr><th scope="row">Where the data lives</th><td data-label="Vaultaire">Your device and your private iCloud</td><td class="us" data-label="ZVault">Your device only</td></tr>
+          <tr><th scope="row">Analytics</th><td data-label="Vaultaire">Anonymous usage data, on by default</td><td class="us" data-label="ZVault">None collected</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <div class="vs-cards">
       <article class="card vs reveal">
         <h3>ZVault vs. Apple Photos</h3>
@@ -529,7 +582,7 @@
       </article>
       <article class="card vs reveal">
         <h3>ZVault vs. Vaultaire</h3>
-        <p>The closest match: pattern, 9-word phrase, duress vault, AES-256-GCM. ZVault adds escalating guess waits and screenshot blocking, and keeps everything on the device with no analytics.</p>
+        <p>The closest match: pattern, 9-word phrase, duress vault, AES-256-GCM. ZVault adds escalating guess waits and screenshot blocking. And it keeps everything on the device: no iCloud backup, no device sync, no sharing links and no analytics.</p>
       </article>
     </div>
 
@@ -600,6 +653,7 @@
       <details><summary>What happens if I forget my pattern?</summary><div><p>Use the 9-word recovery phrase you were shown when you created the vault (Settings → Recovery phrase). It's the only way back in. We can't reset a pattern or recover a vault without it.</p></div></details>
       <details><summary>Why does a wrong pattern open an empty vault?</summary><div><p>On purpose. Every valid pattern opens a vault, so trying patterns never reveals which ones are in use. An empty vault is discarded when you lock, and repeated unmatched patterns are slowed down with a waiting period.</p></div></details>
       <details><summary>Do I need an account?</summary><div><p>No account, no email, no sign-up. ZVault's only network use is checking and making Pro purchases through RevenueCat, which never sees your files, pattern or phrase.</p></div></details>
+      <details><summary>Does ZVault sync with iCloud or back up to the cloud?</summary><div><p>No. ZVault never uploads, syncs or backs up your files, and it has no cloud. They exist only on your iPhone. The one way a copy leaves is a backup you export yourself to Files or iCloud Drive, encrypted so that only that vault's recovery phrase opens it. Your iPhone's own device backups, such as iCloud Backup, may include ZVault's encrypted files if you have them turned on.</p></div></details>
       <details><summary>Can Apple or you see my files?</summary><div><p>No. Files are encrypted before they're stored and we never receive them. Your iPhone's own backups, such as iCloud Backup, may include ZVault's files, but only in encrypted form.</p></div></details>
       <details><summary>What is the duress vault?</summary><div><p>A Pro feature. You mark one vault as the duress vault. Drawing its pattern opens it and permanently erases every other vault on the device, so you can show a harmless vault if forced to unlock. Backups made earlier may still hold your other vaults.</p></div></details>
       <details><summary>Can I change the app icon?</summary><div><p>Yes, with Pro. Settings → App icon offers seven utility-style icons: Calculator, Printer, Units, Device Info, Level, Sound Meter and Network. Only the picture changes. The name stays ZVault, the app still shows up in Search and Settings, and it still opens to your pattern. Going back to the ZVault icon is free, and iOS shows a confirmation each time the icon changes. For a different name, the app includes a step-by-step guide to a Home Screen shortcut with your own name.</p></div></details>
@@ -644,7 +698,7 @@
   </div>
 </footer>
 
-<script src="qr.js?v=20261222a"></script>
-<script src="main.js?v=20261222a"></script>
+<script src="qr.js?v=20261222g"></script>
+<script src="main.js?v=20261222g"></script>
 </body>
 </html>

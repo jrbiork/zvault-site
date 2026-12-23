@@ -5,10 +5,10 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Launch config ----------
-     No App Store listing yet. When the app is live, paste the real link here and set LIVE = true:
-     the QR code and every "App Store" button then point at it and the "coming soon" notes disappear. */
-  var LIVE = false;
-  var APP_STORE_URL = 'https://apps.apple.com/app/zvault-hidden-files/id0000000000'; // placeholder
+     The app is live on the App Store. The QR code and every "App Store" button point at this link
+     (the country-neutral form: Apple sends each visitor to their own storefront). */
+  var LIVE = true;
+  var APP_STORE_URL = 'https://apps.apple.com/app/id6850206274';
 
   if (LIVE) {
     document.body.classList.add('live');
