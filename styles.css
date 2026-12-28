@@ -408,5 +408,6 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 
 /* The price advantage */
 .deal-price { display: block; margin-top: 8px; white-space: nowrap; font-size: 19px; font-weight: 800; letter-spacing: -.01em; color: var(--accent); }
-.deal { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--bg); font-size: 12px; font-weight: 700; }
+.deal { display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; font-size: 16px; font-weight: 700; }
+.cmp small.deal-vs { color: var(--text); }
 .deal-line strong { color: var(--accent); }
