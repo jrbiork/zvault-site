@@ -7,7 +7,7 @@
 <meta name="description" content="How ZVault Hidden Files handles your data.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>(function(){var s=null;try{s=localStorage.getItem('zvault-theme')}catch(e){}document.documentElement.setAttribute('data-theme',s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))})();</script>
-<link rel="stylesheet" href="styles.css?v=20261222g">
+<link rel="stylesheet" href="styles.css?v=20261228a">
 <style>
   .doc { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
   .doc h1 { font-size: clamp(32px, 5vw, 46px); margin: 0 0 10px; }
@@ -24,24 +24,42 @@
 </div></header>
 <main class="doc">
 <h1>ZVault Hidden Files Privacy Policy</h1>
-<p>Last updated: 21 December 2026</p>
+<p>Last updated: 28 December 2026</p>
 <p>ZVault Hidden Files ("ZVault") is published by Jose Rubens Biork Filho ("we"). Contact: <a href="mailto:rbiork@gmail.com">rbiork@gmail.com</a>.</p>
 <h2>The short version</h2>
-<p>ZVault has no accounts, no analytics, no advertising and no tracking. Your photos, videos and files are encrypted on your device and are never sent to us or to any ZVault server. The only data that leaves your device is what is needed to process a purchase (see "Purchases").</p>
-<h2>What stays on your device</h2>
+<p>ZVault has no accounts, no analytics, no advertising and no tracking. Your photos, videos and files are encrypted on your device and are never sent to us or to any ZVault server. Data leaves your device in three cases: the encrypted copy of your vaults kept in your own iCloud (see "iCloud sync"), purchases (see "Purchases"), and the map shown for a photo's location (see "Photo locations").</p>
+<h2>Your vaults</h2>
 <ul>
 <li><strong>Your vault contents</strong> (files, names, folders) are encrypted on your device with AES-256-GCM before they are stored. We cannot read them and never receive them.</li>
-<li><strong>Your pattern and recovery phrase</strong> are never stored or sent. They are used on your device to derive keys that protect your vault. We cannot reset or recover them. If you forget your pattern and lose your recovery phrase, your data cannot be recovered.</li>
-<li><strong>Photos, camera and microphone.</strong> ZVault asks for access only when you import photos or videos or use the secure camera. What you choose is encrypted into your vault. Nothing is uploaded.</li>
+<li><strong>Your pattern and recovery phrase</strong> are used on your device to derive keys that protect your vault, and are never sent to us. Your pattern is never stored. Your recovery phrase is kept only inside the encrypted vault, so that you can view it again. We cannot reset or recover them. If you forget your pattern and lose your recovery phrase, your data cannot be recovered.</li>
+<li><strong>Photos, camera and microphone.</strong> ZVault asks for access only when you import photos or videos or use the secure camera. What you choose is encrypted into your vault.</li>
+</ul>
+<h2>iCloud sync</h2>
+<p>From version 1.1.0, on iOS 17 or later, if your iPhone is signed in to iCloud, ZVault keeps an encrypted copy of each vault that holds files in your own private iCloud storage, provided by Apple. It is on by default and uses Wi-Fi only unless you allow cellular data in Settings.</p>
+<ul>
+<li>Files, file names and folder names are encrypted on your device before they are uploaded. We have no access to your iCloud, and Apple receives only the encrypted data.</li>
+<li>Apple can see technical details such as the number and size of the encrypted files and when they changed.</li>
+<li>Your pattern is not uploaded. Your recovery phrase is uploaded only as part of the encrypted vault, which neither we nor Apple can read. To restore a vault on another iPhone you need the same Apple ID and the vault's 9-word recovery phrase.</li>
+<li>The copy counts towards your iCloud storage. Apple's own privacy policy applies to iCloud.</li>
 </ul>
 <h2>Purchases</h2>
 <p>Pro is sold as an in-app purchase through Apple. We use RevenueCat to check and restore your purchase. RevenueCat receives an anonymous app user ID, your purchase and subscription status, and basic device and app information needed to process it. It does not receive your files, pattern, recovery phrase or vault contents. Apple processes payment; we never see your payment details. RevenueCat's own policy is at <a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a>.</p>
+<h2>Photo locations</h2>
+<p>If a photo or video records where it was taken, its information screen shows a small map. To draw it, the app asks Apple Maps for that area, so Apple receives the location. If you tap the map, Apple's Maps app opens with the location and the file's name. We receive neither.</p>
 <h2>Backups</h2>
 <p>"Export encrypted backup" creates a file that is encrypted on your device. You choose where to save it (for example Files or iCloud Drive). Only the vault's recovery phrase opens it. Your iPhone's own backups, such as iCloud Backup, may also include ZVault's encrypted files; they remain encrypted.</p>
 <h2>What we do not do</h2>
 <p>We do not collect your name, email, location, contacts or usage data. We do not use advertising or analytics SDKs. We do not sell or share personal data. We do not track you across other companies' apps or websites.</p>
 <h2>Keeping and deleting data</h2>
-<p>Your data is only on your device. Delete a vault in Settings, or delete the app, and its contents are erased. Purchase records held by Apple and RevenueCat are governed by their policies; to ask RevenueCat to delete data tied to your anonymous app user ID, contact <a href="mailto:rbiork@gmail.com">rbiork@gmail.com</a>.</p>
+<p>Your vaults are on your device and, with sync on, in your own iCloud.</p>
+<ul>
+<li>Turning iCloud sync off for a vault deletes that vault's iCloud copy. The files on your iPhone stay.</li>
+<li>Deleting a vault erases it from the iPhone and asks iCloud to delete its copy.</li>
+<li>Deleting the app erases what is on the iPhone but <strong>not</strong> the copy in iCloud. Turn sync off first, or remove ZVault's data in the iPhone's Settings under your name, iCloud, then storage.</li>
+<li>The duress vault erases your other vaults from the iPhone only. Their iCloud copies remain, and still need their recovery phrases to open.</li>
+<li>Files you delete on one device are removed from your others when they next sync. Those devices keep an encrypted copy of them for about 30 days.</li>
+</ul>
+<p> Purchase records held by Apple and RevenueCat are governed by their policies; to ask RevenueCat to delete data tied to your anonymous app user ID, contact <a href="mailto:rbiork@gmail.com">rbiork@gmail.com</a>.</p>
 <h2>Children</h2>
 <p>ZVault does not knowingly collect personal data from anyone, including children.</p>
 <h2>Your rights</h2>

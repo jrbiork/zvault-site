@@ -405,3 +405,8 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
   .words i, .code pre span { opacity: 1; transform: none; }
   .vgrid i { opacity: 1; transform: none; }
 }
+
+/* The price advantage */
+.deal-price { display: block; margin-top: 8px; white-space: nowrap; font-size: 19px; font-weight: 800; letter-spacing: -.01em; color: var(--accent); }
+.deal { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--bg); font-size: 12px; font-weight: 700; }
+.deal-line strong { color: var(--accent); }
