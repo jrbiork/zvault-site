@@ -172,24 +172,13 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(360px circle at var(--mx) var(--my), var(--glow), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); transform: translateY(-3px); }
 .card:hover::before { opacity: 1; }
-.cards.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .card h3 { font-size: 21px; margin: 18px 0 10px; display: flex; align-items: center; gap: 10px; }
 .card p { color: var(--dim); font-size: 16px; }
 .ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
 .ico.warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
-.words { display: flex; flex-wrap: nowrap; gap: 4px; margin-top: 16px; container-type: inline-size; }
-.words i { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; font-style: normal; padding: 4px 9px; border-radius: 8px; background: var(--raised); color: var(--dim); border: 1px solid var(--border); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
-/* One line: the chips scale with the card so all nine words always fit. */
-.words i { font-size: clamp(7px, calc((100cqw - 52px) / 41.5), 12px); padding: .3em .55em; border-radius: .6em; white-space: nowrap; }
-.card.in .words i { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 90ms + .3s); }
 
 
-/* Feature groups */
-.group { display: flex; align-items: baseline; gap: 14px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 56px 0 20px; }
-.group:first-of-type { margin-top: 0; }
-.group span { font: 700 13px ui-monospace, Menlo, monospace; color: var(--accent); }
-.group::after { content: ""; flex: 1; height: 1px; background: var(--border); transform: translateY(-4px); }
 
 /* Compare */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -294,7 +283,7 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 .badge { position: absolute; top: -13px; right: 26px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; letter-spacing: .04em; }
 .price { display: flex; align-items: baseline; gap: 8px; }
 .price strong { font-size: 52px; letter-spacing: -.04em; line-height: 1; }
-.price span { color: var(--dim); }
+.price span { color: var(--text); }
 .plan-sub { color: var(--dim); font-size: 15px; margin-top: -6px; }
 .plan ul { list-style: none; padding: 0; margin: 8px 0 14px; display: grid; gap: 11px; flex: 1; }
 .plan li { display: flex; align-items: center; gap: 12px; font-size: 16px; }
@@ -337,8 +326,6 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 
 /* Responsive */
 @media (max-width: 1120px) {
-  .words { flex-wrap: wrap; gap: 6px; }
-  .words i { font-size: 11px; padding: 4px 8px; border-radius: 8px; }
   .links { gap: 22px; }
   .links a { font-size: 16px; }
   .brand em { display: none; }
@@ -362,7 +349,7 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .section { padding: 76px 0; }
-  .cards, .cards.cols-2, .steps, .plans, .vs-cards { grid-template-columns: 1fr; }
+  .cards, .steps, .plans, .vs-cards { grid-template-columns: 1fr; }
   .qr-card { display: none; }
   .final .qr-card { display: none; }
   .hero { padding-top: 40px; }
@@ -381,12 +368,9 @@ body:not(.live) .qr svg { opacity: .22; filter: blur(1.5px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
-  .words i, .code pre span { opacity: 1; transform: none; }
+  .code pre span { opacity: 1; transform: none; }
   .vgrid i { opacity: 1; transform: none; }
 }
 
 /* The price advantage */
-.deal-price { display: block; margin-top: 8px; white-space: nowrap; font-size: 19px; font-weight: 800; letter-spacing: -.01em; color: var(--accent); }
-.deal { display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; font-size: 16px; font-weight: 700; }
-.cmp small.deal-vs { color: var(--text); }
 .deal-line strong { color: var(--accent); }

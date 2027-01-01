@@ -34,7 +34,7 @@
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20270102b">
+<link rel="stylesheet" href="styles.css?v=20270102f">
 </head>
 <body>
 
@@ -196,65 +196,39 @@
     <header class="sec-head reveal">
       <p class="eyebrow">Features</p>
       <h2>Everything inside,<br>nothing hidden from you.</h2>
-      <p class="sub">Your files never leave your phone unencrypted. Here is the complete list of what ZVault Hidden Files does, grouped by what it's for.</p>
+      <p class="sub">Your files never leave your phone unencrypted. Here is what ZVault Hidden Files does with them.</p>
     </header>
 
-    <h3 class="group reveal"><span>01</span> Lock &amp; recovery</h3>
-    <div class="cards cols-2">
+    <div class="cards">
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span>
-        <h3>Pattern encryption</h3>
-        <p>Draw a shape on a 5×5 grid, at least 6 dots with a change of direction. It's stretched with PBKDF2-SHA256 (1.5 million rounds) into the key that unlocks your vault.</p>
+        <h3>Pattern and recovery phrase</h3>
+        <p>Draw a shape through at least 6 dots on a 5×5 grid to open your vault. If you forget it, the vault's 9-word phrase is the only way back in.</p>
       </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-phone"/></svg></span>
-        <h3>Tied to this phone</h3>
-        <p>A secret that never leaves your iPhone is mixed into the key. A copy of your vault files can't be opened on another device with your pattern. Only your recovery phrase can do that.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-key"/></svg></span>
-        <h3>9-word recovery phrase</h3>
-        <p>Every vault gets its own phrase. It's the only way back in if you forget your pattern, and it opens the same key through a separate wrap.</p>
-        <div class="words" aria-hidden="true"><i>orbit</i><i>lantern</i><i>meadow</i><i>quartz</i><i>harbor</i><i>velvet</i><i>copper</i><i>drift</i><i>ember</i></div>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span>
-        <h3>Multiple vaults <b class="tag">Pro</b></h3>
-        <p>Each vault has its own pattern, its own key and its own recovery phrase. Free includes one vault, Pro removes the limit.</p>
-      </article>
-    </div>
-
-    <h3 class="group reveal"><span>02</span> Under pressure</h3>
-    <div class="cards">
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-shuffle"/></svg></span>
         <h3>No wrong pattern</h3>
-        <p>Any valid pattern opens a vault. One that matches yours opens it, any other opens a new empty one, so guessing shows nothing about which patterns exist.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-clock"/></svg></span>
-        <h3>Guessing gets slower</h3>
-        <p>After a handful of misses, each further miss starts a wait: 30 seconds, doubling up to an hour. Closing the app or changing the phone's clock doesn't shorten it.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico warn"><svg class="ic"><use href="#i-alert"/></svg></span>
-        <h3>Duress vault <b class="tag">Pro</b></h3>
-        <p>Choose a decoy vault. Drawing its pattern opens harmless files and permanently erases every other vault on the device (copies in iCloud stay, locked by their phrases). For when you're forced to unlock.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-lock"/></svg></span>
-        <h3>Locks when you look away</h3>
-        <p>ZVault locks the moment you leave the app. The key is erased from memory and decrypted temporary files are deleted.</p>
+        <p>Any other valid pattern opens a new, empty vault, so guessing reveals nothing. Repeated misses bring waits that grow from 30 seconds to an hour.</p>
       </article>
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-eyeoff"/></svg></span>
-        <h3>Screenshots blocked</h3>
-        <p>Screen capture is blocked and the app switcher shows a blank cover instead of a preview of your vault.</p>
+        <h3>Locks when you look away</h3>
+        <p>Leave the app and it locks, erasing the key from memory. Screenshots are blocked, and the app switcher shows a blank cover.</p>
       </article>
       <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-cloudoff"/></svg></span>
-        <h3>No account, no ZVault server</h3>
-        <p>No sign-up, no email, no analytics. The network is used for your encrypted iCloud sync, Pro purchases through RevenueCat, and the map for a photo's location.</p>
+        <span class="ico"><svg class="ic"><use href="#i-camera"/></svg></span>
+        <h3>Photos, videos &amp; any file</h3>
+        <p>Import from Photos or Files, or shoot straight into the vault with the secure camera. Photos, video, audio, PDFs and text open inside the app.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-folder"/></svg></span>
+        <h3>Organized your way</h3>
+        <p>Name your vault, sort files into nested folders, and search by name. Select several files and folders to move, delete or export them together.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span>
+        <h3>Extra &amp; duress vaults <b class="tag">Pro</b></h3>
+        <p>Keep separate vaults, each with its own pattern and phrase. Make one a decoy: its pattern permanently erases every other vault on the phone. iCloud copies stay, locked by their phrases.</p>
       </article>
       <article class="card card-wide reveal" id="app-icons">
         <div class="wide-copy">
@@ -273,64 +247,6 @@
           <li><img src="app-icons/sound-meter.png" alt="" width="72" height="72" loading="lazy"><span>Sound Meter</span></li>
           <li><img src="app-icons/network.png" alt="" width="72" height="72" loading="lazy"><span>Network</span></li>
         </ul>
-      </article>
-    </div>
-
-    <h3 class="group reveal"><span>03</span> Your files</h3>
-    <div class="cards">
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-folder"/></svg></span>
-        <h3>Photos, videos &amp; any file</h3>
-        <p>Import from Photos or Files, or bring in a whole folder at once. Anything you can store on an iPhone can go in.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-camera"/></svg></span>
-        <h3>Secure camera</h3>
-        <p>Shoot photos and video straight into the vault. Nothing lands in your camera roll, so there's no original to delete afterwards.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-doc"/></svg></span>
-        <h3>Built-in viewers</h3>
-        <p>Pinch-to-zoom photos, video and audio players, PDFs and text files open inside the vault. Nothing is handed to another app, and you can export one file, or several files and folders at once, when you choose.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-folder"/></svg></span>
-        <h3>Folders &amp; order</h3>
-        <p>Name your vault, then organize it with nested folders, rename, move, and your own manual order. Or sort by name, kind, date added, created, modified or size.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-search"/></svg></span>
-        <h3>Search inside the vault</h3>
-        <p>Find a file by name across every folder. Search runs on the unlocked vault, on your device.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-select"/></svg></span>
-        <h3>Select, move, delete</h3>
-        <p>Swipe across the grid to select a run of items like in Photos, then move or delete them together.</p>
-      </article>
-    </div>
-
-    <h3 class="group reveal"><span>04</span> Your choice</h3>
-    <div class="cards">
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span>
-        <h3>Your photos, your size</h3>
-        <p>Keep originals stored exactly as they are, or let large photos be optimised to save space. It's one switch in Settings.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-backup"/></svg></span>
-        <h3>Encrypted iCloud sync</h3>
-        <p>New in 1.1.0: your vault is encrypted on your iPhone, then kept in your own iCloud. Restore it on a new iPhone with your 9-word phrase.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-backup"/></svg></span>
-        <h3>Encrypted backups</h3>
-        <p>Export an encrypted backup to Files or iCloud Drive and restore it any time. Only the vault's recovery phrase opens it.</p>
-      </article>
-      <article class="card reveal">
-        <span class="ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-        <h3>AES-256-GCM, end to end</h3>
-        <p>Files and their metadata are encrypted with AES-256-GCM before they're stored. A random master key is wrapped twice, once by your pattern and once by your phrase.</p>
       </article>
     </div>
   </div>
@@ -446,7 +362,7 @@
         <tbody>
           <tr>
             <th scope="row">Price</th>
-            <td class="us">Free<strong class="deal-price">$39.99 lifetime</strong><small>for Pro, or $19.99 a year with 7 days free ($2.99 a week)</small><span class="deal">33% cheaper</span><small class="deal-vs">than Vaultaire, yearly or lifetime</small></td>
+            <td class="us">Free<small>Pro: $2.99 a week, $0 for 7 days then $19.99 a year, or $39.99 lifetime. A third less than Vaultaire, yearly or lifetime</small></td>
             <td>Free<small>Pro: $2.99 a week, $5.99 a month, $29.99 a year or $59.99 lifetime</small></td>
             <td>Free<small>Built into iOS</small></td>
             <td>Free<small>Paid monthly or yearly plans</small></td>
@@ -595,8 +511,8 @@
           <span class="seg-thumb"></span>
         </div>
         <!-- USD prices from app version 1.2.0: $2.99 weekly, $19.99 yearly with a 7-day trial, $39.99 lifetime. Keep in sync with App Store Connect and main.js. -->
-        <p class="price"><strong data-price>$19.99</strong><span data-per>/ year</span></p>
-        <p class="plan-sub" data-note>7 days free for new subscribers</p>
+        <p class="price"><strong data-price>$0</strong><span data-per>for 7 days, then $19.99&nbsp;a&nbsp;year</span></p>
+        <p class="plan-sub" data-note>Free trial for new subscribers</p>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg>Everything in Free</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Unlimited vaults</li>
@@ -669,7 +585,7 @@
   </div>
 </footer>
 
-<script src="qr.js?v=20270102b"></script>
-<script src="main.js?v=20270102b"></script>
+<script src="qr.js?v=20270102f"></script>
+<script src="main.js?v=20270102f"></script>
 </body>
 </html>

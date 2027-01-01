@@ -127,7 +127,6 @@
     el.style.setProperty('--d', (Array.prototype.indexOf.call(sibling, el) % 3) * 90 + 'ms');
     io.observe(el);
   });
-  document.querySelectorAll('.words i').forEach(function (w, i) { w.style.setProperty('--i', i); });
   var codeEl = document.getElementById('code');
   new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { codeEl.classList.add('in'); ob.disconnect(); } }, { threshold: .3 }).observe(codeEl);
 
@@ -144,7 +143,7 @@
   // Prices (USD). Keep in sync with App Store Connect.
   var PLANS = {
     weekly: { price: '$2.99', per: '/ week', note: 'Renews every week' },
-    yearly: { price: '$19.99', per: '/ year', note: '7 days free for new subscribers' },
+    yearly: { price: '$0', per: 'for 7 days, then $19.99\u00a0a\u00a0year', note: 'Free trial for new subscribers' },
     lifetime: { price: '$39.99', per: 'one time', note: 'Pay once, keep forever' }
   };
   var seg = document.querySelector('.seg'), thumb = seg.querySelector('.seg-thumb');
