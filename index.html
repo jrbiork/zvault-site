@@ -34,7 +34,7 @@
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261228b">
+<link rel="stylesheet" href="styles.css?v=20270102b">
 </head>
 <body>
 
@@ -291,12 +291,12 @@
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-doc"/></svg></span>
         <h3>Built-in viewers</h3>
-        <p>Pinch-to-zoom photos, video and audio players, PDFs and text files open inside the vault. Nothing is handed to another app, and a single file can be exported when you choose.</p>
+        <p>Pinch-to-zoom photos, video and audio players, PDFs and text files open inside the vault. Nothing is handed to another app, and you can export one file, or several files and folders at once, when you choose.</p>
       </article>
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-folder"/></svg></span>
         <h3>Folders &amp; order</h3>
-        <p>Nested folders, rename, move, and your own manual order. Or sort by name, kind, date added, created, modified or size.</p>
+        <p>Name your vault, then organize it with nested folders, rename, move, and your own manual order. Or sort by name, kind, date added, created, modified or size.</p>
       </article>
       <article class="card reveal">
         <span class="ico"><svg class="ic"><use href="#i-search"/></svg></span>
@@ -429,7 +429,7 @@
     <header class="sec-head reveal">
       <p class="eyebrow">Compare</p>
       <h2>ZVault vs. the apps<br>you'd use instead.</h2>
-      <p class="sub">Most hiding apps are a PIN screen in front of your files. Here's how ZVault Hidden Files lines up against five popular choices, using what each one says publicly.</p>
+      <p class="sub">Most hiding apps are a PIN screen in front of your files. Here's how ZVault Hidden Files lines up against three popular choices, using what each one says publicly.</p>
     </header>
 
     <div class="cmp-wrap reveal" role="region" aria-label="Feature comparison table" tabindex="0">
@@ -441,19 +441,15 @@
             <th scope="col"><span class="cmp-name">Vaultaire</span></th>
             <th scope="col"><span class="cmp-name">Apple<br>Photos</span></th>
             <th scope="col"><span class="cmp-name">Keepsafe</span></th>
-            <th scope="col"><span class="cmp-name">Private Photo<br>Vault</span></th>
-            <th scope="col"><span class="cmp-name">Calculator#</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">Price</th>
-            <td class="us">Free<strong class="deal-price">$39.99 lifetime</strong><small>for Pro, or $19.99 a year ($8.99 a month)</small><span class="deal">33% cheaper</span><small class="deal-vs">than Vaultaire, yearly or lifetime</small></td>
-            <td>Free<small>Pro: $5.99 a month, $29.99 a year or $59.99 lifetime</small></td>
+            <td class="us">Free<strong class="deal-price">$39.99 lifetime</strong><small>for Pro, or $19.99 a year with 7 days free ($2.99 a week)</small><span class="deal">33% cheaper</span><small class="deal-vs">than Vaultaire, yearly or lifetime</small></td>
+            <td>Free<small>Pro: $2.99 a week, $5.99 a month, $29.99 a year or $59.99 lifetime</small></td>
             <td>Free<small>Built into iOS</small></td>
             <td>Free<small>Paid monthly or yearly plans</small></td>
-            <td>Free<small>Upgrades from $6.99 to $39.99</small></td>
-            <td>Free<small>$4.99 a year</small></td>
           </tr>
           <tr>
             <th scope="row">No account needed</th>
@@ -461,8 +457,6 @@
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Built into iOS</small></td>
             <td><span class="p">~</span><small>Some features need an account</small></td>
-            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Only the paid Cloud Vault does</small></td>
-            <td><span class="p">~</span><small>Registered email used for recovery</small></td>
           </tr>
           <tr>
             <th scope="row">Encryption named</th>
@@ -470,8 +464,6 @@
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>AES-256-GCM</small></td>
             <td><span class="n">—</span><small>Not stated on its hiding page</small></td>
             <td><span class="p">~</span><small>AES-256, mode not stated</small></td>
-            <td><span class="p">~</span><small>“AES”, no key size or mode</small></td>
-            <td><span class="n">—</span><small>No cipher named</small></td>
           </tr>
           <tr>
             <th scope="row">Unlock with</th>
@@ -479,14 +471,10 @@
             <td><small class="t">Drawn pattern</small></td>
             <td><small class="t">Face ID or passcode</small></td>
             <td><small class="t">PIN, Face ID</small></td>
-            <td><small class="t">PIN, password or pattern</small></td>
-            <td><small class="t">Calculator, PIN, pattern, password</small></td>
           </tr>
           <tr>
             <th scope="row">A wrong pattern reveals nothing</th>
             <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Every pattern opens a vault</small></td>
-            <td><span class="n">—</span></td>
-            <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
@@ -497,8 +485,6 @@
             <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
-            <td><span class="n">—</span></td>
-            <td><span class="p">~</span><small>Logs failed attempts</small></td>
           </tr>
           <tr>
             <th scope="row">Duress vault</th>
@@ -506,8 +492,6 @@
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Pro</small></td>
             <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
-            <td><span class="p">~</span><small>Decoy password</small></td>
-            <td><span class="p">~</span><small>Fake crash screen</small></td>
           </tr>
           <tr>
             <th scope="row">9-word recovery phrase</th>
@@ -515,8 +499,6 @@
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
             <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
-            <td><span class="n">—</span></td>
-            <td><span class="p">~</span><small>Email reset instead</small></td>
           </tr>
           <tr>
             <th scope="row">Disguise the app icon</th>
@@ -524,14 +506,10 @@
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Pro</small></td>
             <td><span class="n">—</span></td>
             <td><span class="n">—</span><small>Decoy icon is Android-only</small></td>
-            <td><span class="n">—</span></td>
-            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Looks like a calculator</small></td>
           </tr>
           <tr>
             <th scope="row">Screenshots &amp; app-switcher blocked</th>
             <td class="us"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
-            <td><span class="n">—</span></td>
-            <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
             <td><span class="n">—</span></td>
@@ -542,8 +520,6 @@
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>iCloud; device sync with Pro</small></td>
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>iCloud Photos</small></td>
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Cloud backup</small></td>
-            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>Optional Cloud Vault</small></td>
-            <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span><small>iCloud, Drive, OneDrive</small></td>
           </tr>
           <tr>
             <th scope="row">No ads</th>
@@ -551,8 +527,6 @@
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
             <td><span class="y"><svg class="ic"><use href="#i-check"/></svg></span></td>
             <td><span class="p">~</span><small>Terms allow third-party ads</small></td>
-            <td><span class="p">~</span><small>Listing declares advertising</small></td>
-            <td><span class="n">—</span><small>Free version has ads</small></td>
           </tr>
           <tr>
             <th scope="row">No analytics or tracking</th>
@@ -560,29 +534,11 @@
             <td><span class="p">~</span><small>Analytics on by default</small></td>
             <td><span class="n">—</span></td>
             <td><span class="n">—</span><small>Interest-based advertising</small></td>
-            <td><span class="n">—</span><small>Privacy label lists tracking</small></td>
-            <td><span class="n">—</span><small>Privacy label lists tracking</small></td>
           </tr>
         </tbody>
       </table>
     </div>
     <p class="cmp-key"><span class="y"><svg class="ic"><use href="#i-check"/></svg></span> Yes <span class="p">~</span> Partly <span class="n">—</span> No, or not described by the developer</p>
-
-    <div class="h2h reveal">
-      <h3>ZVault vs. Vaultaire: where your files go</h3>
-      <p class="h2h-sub">Both encrypt before anything reaches iCloud. Here is where they differ.</p>
-      <table class="h2h-table">
-        <thead><tr><th scope="col"><span class="sr">Topic</span></th><th scope="col" class="us">ZVault</th><th scope="col">Vaultaire</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Pro price</th><td class="us" data-label="ZVault"><strong>$39.99 lifetime or $19.99 a year, a third less</strong> ($8.99 a month)</td><td data-label="Vaultaire">$59.99 lifetime or $29.99 a year ($5.99 a month)</td></tr>
-          <tr><th scope="row">Cloud backup</th><td class="us" data-label="ZVault">Encrypted iCloud sync, on by default (can be turned off per vault)</td><td data-label="Vaultaire">Encrypted iCloud backup, on by default (can be turned off)</td></tr>
-          <tr><th scope="row">Device sync</th><td class="us" data-label="ZVault">In the free plan too, on your Apple ID, opened with the recovery phrase</td><td data-label="Vaultaire">Pro: vaults sync across your Apple devices through iCloud</td></tr>
-          <tr><th scope="row">Sharing</th><td class="us" data-label="ZVault">None. Nothing is ever shared</td><td data-label="Vaultaire">Pro: share a vault by link</td></tr>
-          <tr><th scope="row">Where the data lives</th><td class="us" data-label="ZVault">Your device and, with sync on, your private iCloud</td><td data-label="Vaultaire">Your device and your private iCloud</td></tr>
-          <tr><th scope="row">Analytics</th><td class="us" data-label="ZVault">None collected</td><td data-label="Vaultaire">Anonymous usage data, on by default</td></tr>
-        </tbody>
-      </table>
-    </div>
 
     <div class="vs-cards">
       <article class="card vs reveal">
@@ -594,21 +550,13 @@
         <p>Keepsafe is a PIN app with cloud backup, an account for some features, and ad language in its terms. ZVault needs no account, encrypts everything before it reaches your own iCloud, and shows no ads.</p>
       </article>
       <article class="card vs reveal">
-        <h3>ZVault vs. Private Photo Vault</h3>
-        <p>A long-running vault with PIN or pattern locks, but a free version that declares advertising and tracking data on its privacy label. ZVault collects no analytics at all.</p>
-      </article>
-      <article class="card vs reveal">
-        <h3>ZVault vs. Calculator#</h3>
-        <p>Calculator# disguises itself as a calculator but names no cipher, and its free version has ads. ZVault states AES-256-GCM and gives you a recovery phrase only you hold.</p>
-      </article>
-      <article class="card vs reveal">
         <h3>ZVault vs. Vaultaire</h3>
         <p>The closest match: pattern, 9-word phrase, duress vault, AES-256-GCM. ZVault adds escalating guess waits and screenshot blocking. It includes device sync without Pro, and has no sharing links and no analytics.</p>
         <p class="deal-line"><strong>And Pro costs a third less:</strong> $39.99 lifetime instead of $59.99, or $19.99 a year instead of $29.99.</p>
       </article>
     </div>
 
-    <p class="fine center">Based on each app's public App Store listing, website and Apple's support pages, checked December 2026. Apps change, so tell us if something is out of date. All names are trademarks of their owners; ZVault is not affiliated with any of them.</p>
+    <p class="fine center">Based on each app's public App Store listing, website and Apple's support pages, checked December 2026 and, for Vaultaire prices, January 2027. Apps change, so tell us if something is out of date. All names are trademarks of their owners; ZVault is not affiliated with any of them.</p>
   </div>
 </section>
 
@@ -641,14 +589,14 @@
         <span class="badge">Most popular</span>
         <h3>Pro</h3>
         <div class="seg" role="tablist" aria-label="Billing period">
-          <button type="button" role="tab" aria-selected="false" data-plan="monthly">Monthly</button>
+          <button type="button" role="tab" aria-selected="false" data-plan="weekly">Weekly</button>
           <button type="button" role="tab" aria-selected="true" data-plan="yearly">Yearly</button>
           <button type="button" role="tab" aria-selected="false" data-plan="lifetime">Lifetime</button>
           <span class="seg-thumb"></span>
         </div>
-        <!-- Launch prices (USD): $8.99 monthly, $19.99 yearly, $39.99 lifetime. Keep in sync with App Store Connect. -->
+        <!-- USD prices from app version 1.2.0: $2.99 weekly, $19.99 yearly with a 7-day trial, $39.99 lifetime. Keep in sync with App Store Connect and main.js. -->
         <p class="price"><strong data-price>$19.99</strong><span data-per>/ year</span></p>
-        <p class="plan-sub" data-note>Renews every year</p>
+        <p class="plan-sub" data-note>7 days free for new subscribers</p>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg>Everything in Free</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Unlimited vaults</li>
@@ -659,7 +607,7 @@
         <a class="btn" href="#download" data-store-link>Get ZVault Pro</a>
       </article>
     </div>
-    <p class="fine center">Subscriptions renew automatically through your Apple ID until cancelled. Lifetime is a one-time purchase.</p>
+    <p class="fine center">Subscriptions renew automatically through your Apple ID until cancelled. The free trial becomes a $19.99 yearly subscription unless you cancel at least 24 hours before it ends. Lifetime is a one-time purchase. Prices are for the US; the App Store shows yours.</p>
   </div>
 </section>
 
@@ -680,6 +628,7 @@
       <details><summary>What is the duress vault?</summary><div><p>A Pro feature. You mark one vault as the duress vault. Drawing its pattern opens it and permanently erases every other vault on the device, so you can show a harmless vault if forced to unlock. iCloud copies and backups made earlier may still hold your other vaults.</p></div></details>
       <details><summary>Can I change the app icon?</summary><div><p>Yes, with Pro. Settings → App icon offers seven utility-style icons: Calculator, Printer, Units, Device Info, Level, Sound Meter and Network. Only the picture changes. The name stays ZVault, the app still shows up in Search and Settings, and it still opens to your pattern. Going back to the ZVault icon is free, and iOS shows a confirmation each time the icon changes. For a different name, the app includes a step-by-step guide to a Home Screen shortcut with your own name.</p></div></details>
       <details><summary>What can I store, and how much?</summary><div><p>Photos, videos and any other files, in folders. Free includes 1 vault with 10 files. Pro removes both limits.</p></div></details>
+      <details><summary>How does the free trial work?</summary><div><p>The yearly plan starts with 7 free days if you haven't subscribed to ZVault Pro before. After that it renews at $19.99 a year through your Apple ID. To avoid being charged, cancel in your App Store subscriptions at least 24 hours before the trial ends. The weekly and lifetime plans have no trial.</p></div></details>
       <details><summary>How do backups work?</summary><div><p>Export an encrypted backup from Settings and save it to Files or iCloud Drive. It opens only with that vault's recovery phrase, not your pattern.</p></div></details>
       <details><summary>Do you collect analytics?</summary><div><p>No analytics, no advertising and no tracking. Read the <a href="privacy.html">privacy policy</a>.</p></div></details>
       <details><summary>Is there an Android version?</summary><div><p>ZVault Hidden Files is built for iPhone first.</p></div></details>
@@ -720,7 +669,7 @@
   </div>
 </footer>
 
-<script src="qr.js?v=20261222g"></script>
-<script src="main.js?v=20261222g"></script>
+<script src="qr.js?v=20270102b"></script>
+<script src="main.js?v=20270102b"></script>
 </body>
 </html>

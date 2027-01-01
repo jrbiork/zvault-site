@@ -141,15 +141,15 @@
   });
 
   /* ---------- Pricing toggle ---------- */
-  // Launch prices (USD). Keep in sync with App Store Connect.
+  // Prices (USD). Keep in sync with App Store Connect.
   var PLANS = {
-    monthly: { price: '$8.99', per: '/ month', note: 'Renews every month' },
-    yearly: { price: '$19.99', per: '/ year', note: 'Renews every year' },
+    weekly: { price: '$2.99', per: '/ week', note: 'Renews every week' },
+    yearly: { price: '$19.99', per: '/ year', note: '7 days free for new subscribers' },
     lifetime: { price: '$39.99', per: 'one time', note: 'Pay once, keep forever' }
   };
   var seg = document.querySelector('.seg'), thumb = seg.querySelector('.seg-thumb');
   var priceEl = document.querySelector('[data-price]'), perEl = document.querySelector('[data-per]'), noteEl = document.querySelector('[data-note]');
-  var order = ['monthly', 'yearly', 'lifetime'];
+  var order = ['weekly', 'yearly', 'lifetime'];
   seg.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () {
       var key = b.getAttribute('data-plan'), p = PLANS[key];
